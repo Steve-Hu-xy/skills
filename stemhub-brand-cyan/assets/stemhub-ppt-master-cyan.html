@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思铺教育 PPT 母版 · 极光暗境</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#030306;font-family:'Inter','Noto Sans SC',sans-serif;display:flex;flex-direction:column;align-items:center;padding:40px 20px;gap:48px}
+  .slide{width:1280px;height:720px;position:relative;overflow:hidden;flex-shrink:0;border-radius:12px;box-shadow:0 8px 48px rgba(6,182,212,0.12),0 0 0 1px rgba(6,182,212,0.06)}
+  .label{position:absolute;top:16px;left:20px;font-size:11px;color:rgba(255,255,255,0.3);font-weight:500;z-index:10;text-transform:uppercase;letter-spacing:0.08em}
+  .page-num{position:absolute;bottom:20px;right:28px;font-size:12px;color:rgba(255,255,255,0.2);font-weight:400;z-index:10}
+
+  /* ========== VARIANT B: AURORA DARK ========== */
+  /* COVER L02 */ .cover-b{background:linear-gradient(160deg,#050508 0%,#060D12 40%,#040B10 100%)}
+  .cover-b::before{content:'';position:absolute;top:-180px;right:-100px;width:600px;height:600px;background:radial-gradient(circle,rgba(6,182,212,0.18) 0%,transparent 65%);border-radius:50%}
+  .cover-b::after{content:'';position:absolute;bottom:-120px;left:20%;width:400px;height:400px;background:radial-gradient(circle,rgba(99,102,241,0.12) 0%,transparent 65%);border-radius:50%}
+  .cover-b .brand-line{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#06B6D4 25%,#22D3EE 50%,#06B6D4 75%,transparent)}
+  .cover-b .logo-area{position:absolute;top:44px;left:80px;display:flex;align-items:center;gap:12px}
+  .cover-b .logo-mark{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#06B6D4,#22D3EE);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#050508}
+  .cover-b .logo-text{font-size:22px;font-weight:700;color:#fff;letter-spacing:0.04em}
+  .cover-b .cover-content{position:absolute;left:80px;top:50%;transform:translateY(-50%);max-width:700px}
+  .cover-b .cover-tag{display:inline-block;padding:6px 20px;border:1px solid rgba(6,182,212,0.4);border-radius:24px;font-size:14px;color:#22D3EE;font-weight:500;letter-spacing:0.06em;margin-bottom:32px}
+  .cover-b .cover-title{font-size:88px;font-weight:900;color:#fff;line-height:1.06;letter-spacing:-0.02em;margin-bottom:20px}
+  .cover-b .cover-title span{background:linear-gradient(135deg,#22D3EE,#06B6D4,#67E8F9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .cover-b .cover-sub{font-size:28px;color:rgba(255,255,255,0.5);font-weight:400;letter-spacing:0.04em;margin-bottom:32px}
+  .cover-b .cover-meta{font-size:18px;color:rgba(255,255,255,0.3);font-weight:400}
+  .cover-b .cover-grid{position:absolute;right:60px;top:50%;transform:translateY(-50%);width:320px;height:320px;background-image:radial-gradient(circle,rgba(6,182,212,0.08) 1px,transparent 1px);background-size:24px 24px}
+
+  /* TOC */ .toc-b{background:#050508}
+  .toc-b .toc-top-bar{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#06B6D4 30%,#22D3EE 70%,transparent)}
+  .toc-b .toc-header{position:absolute;top:60px;left:80px}
+  .toc-b .toc-label{font-size:16px;color:#06B6D4;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px}
+  .toc-b .toc-title{font-size:48px;font-weight:800;color:#fff;letter-spacing:-0.01em}
+  .toc-b .toc-list{position:absolute;left:80px;top:210px;display:flex;flex-direction:column;gap:28px}
+  .toc-b .toc-item{display:flex;align-items:center;gap:24px}
+  .toc-b .toc-num{font-size:56px;font-weight:900;color:rgba(6,182,212,0.12);min-width:80px;text-align:left;line-height:1}
+  .toc-b .toc-item-text{font-size:32px;font-weight:500;color:rgba(255,255,255,0.85)}
+  .toc-b .toc-accent{position:absolute;right:80px;top:50%;transform:translateY(-50%);width:360px;height:360px;background:radial-gradient(circle,rgba(6,182,212,0.05) 0%,transparent 70%);border-radius:50%}
+
+  /* SECTION */ .section-b{background:linear-gradient(160deg,#05050A 0%,#060D14 100%)}
+  .section-b .sec-bar{position:absolute;top:50%;left:80px;transform:translateY(-50%);width:4px;height:160px;background:linear-gradient(180deg,#06B6D4,#22D3EE 50%,transparent)}
+  .section-b .sec-content{position:absolute;left:140px;top:50%;transform:translateY(-50%)}
+  .section-b .sec-num{font-size:120px;font-weight:900;color:rgba(6,182,212,0.05);line-height:1;margin-bottom:-20px}
+  .section-b .sec-title{font-size:64px;font-weight:800;color:#fff;letter-spacing:-0.02em}
+
+  /* CONTENT */ .content-b{background:#050508}
+  .content-b .content-top-bar{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#06B6D4,transparent)}
+  .content-b .content-title-area{position:absolute;top:56px;left:80px;right:80px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.05)}
+  .content-b .content-title{font-size:44px;font-weight:700;color:#fff}
+  .content-b .content-title span{color:#22D3EE}
+  .content-b .content-body{position:absolute;left:80px;right:400px;top:180px;bottom:60px;display:flex;flex-direction:column;gap:22px}
+  .content-b .content-point{display:flex;align-items:flex-start;gap:16px}
+  .content-b .point-marker{width:6px;height:6px;background:#06B6D4;margin-top:13px;flex-shrink:0;box-shadow:0 0 10px rgba(6,182,212,0.4)}
+  .content-b .point-text{font-size:26px;color:rgba(255,255,255,0.75);line-height:1.5;max-width:600px}
+  .content-b .content-visual{position:absolute;right:80px;top:180px;bottom:60px;width:280px;background:rgba(255,255,255,0.015);border:1px solid rgba(255,255,255,0.03);border-radius:16px;display:flex;align-items:center;justify-content:center}
+  .content-b .visual-inner{width:80px;height:80px;border-radius:20px;background:linear-gradient(135deg,rgba(6,182,212,0.15),rgba(34,211,238,0.06));display:flex;align-items:center;justify-content:center;font-size:36px}
+
+  /* 3 PILLARS */ .pillars-b{background:#050508}
+  .pillars-b .pillar-header{position:absolute;top:56px;left:80px;font-size:44px;font-weight:700;color:#fff}
+  .pillars-b .pillar-grid{position:absolute;left:80px;right:80px;top:170px;bottom:60px;display:flex;gap:36px}
+  .pillars-b .pillar-card{flex:1;background:rgba(6,182,212,0.03);border:1px solid rgba(6,182,212,0.1);border-radius:20px;padding:40px 32px;display:flex;flex-direction:column;align-items:flex-start;gap:20px;transition:border-color 0.3s}
+  .pillars-b .pillar-card:hover{border-color:rgba(6,182,212,0.35)}
+  .pillars-b .pillar-icon{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,rgba(6,182,212,0.15),rgba(6,182,212,0.03));display:flex;align-items:center;justify-content:center;font-size:24px}
+  .pillars-b .pillar-name{font-size:28px;font-weight:700;color:#fff}
+  .pillars-b .pillar-desc{font-size:20px;color:rgba(255,255,255,0.48);line-height:1.5}
+
+  /* KPIs */ .kpi-b{background:#050508}
+  .kpi-b .kpi-header{position:absolute;top:56px;left:80px;font-size:44px;font-weight:700;color:#fff}
+  .kpi-b .kpi-grid{position:absolute;left:80px;right:80px;top:180px;bottom:60px;display:flex;gap:48px;align-items:center}
+  .kpi-b .kpi-card{flex:1;text-align:center}
+  .kpi-b .kpi-number{font-size:96px;font-weight:900;background:linear-gradient(180deg,#22D3EE,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:12px}
+  .kpi-b .kpi-label{font-size:22px;color:rgba(255,255,255,0.45);font-weight:500}
+  .kpi-b .kpi-divider{width:1px;height:80px;background:linear-gradient(180deg,transparent,rgba(6,182,212,0.15),transparent)}
+
+  /* CLOSING */ .close-b{background:linear-gradient(160deg,#050508 0%,#060D12 40%,#040B10 100%)}
+  .close-b::before{content:'';position:absolute;top:-180px;left:50%;transform:translateX(-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(6,182,212,0.14) 0%,transparent 65%);border-radius:50%}
+  .close-b .close-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .close-b .close-headline{font-size:72px;font-weight:900;color:#fff;letter-spacing:-0.02em;margin-bottom:16px}
+  .close-b .close-headline span{background:linear-gradient(135deg,#22D3EE,#06B6D4,#67E8F9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .close-b .close-sub{font-size:26px;color:rgba(255,255,255,0.48);margin-bottom:40px}
+  .close-b .close-contact{font-size:20px;color:rgba(255,255,255,0.28);display:flex;gap:32px}
+  .close-b .close-line{position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#06B6D4 30%,#22D3EE 70%,transparent)}
+</style>
+</head>
+<body>
+<h1 style="color:#fff;font-size:20px;font-weight:600;margin-bottom:8px;text-align:center">
+  思铺教育 PPT 母版 · <span style="background:linear-gradient(135deg,#22D3EE,#06B6D4,#67E8F9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:800">极光暗境</span>
+</h1>
+<p style="color:rgba(255,255,255,0.3);font-size:13px;margin-bottom:24px;text-align:center">Aurora Dark · 冷静 × 精准 × 专业</p>
+
+<!-- 1. COVER -->
+<div class="slide cover-b">
+  <div class="brand-line"></div><span class="label">COVER · L02</span>
+  <div class="logo-area"><div class="logo-mark">S</div><span class="logo-text">思铺教育 · StemHub</span></div>
+  <div class="cover-content">
+    <div class="cover-tag">AI 创新课程发布会</div>
+    <h1 class="cover-title"><span>AI 创新</span><br>课程发布会</h1>
+    <p class="cover-sub">开启下一代人工智能教育新纪元</p>
+    <p class="cover-meta">2026.07.15 · 杭州国际博览中心</p>
+  </div>
+  <div class="cover-grid"></div>
+  <span class="page-num">01 / 07</span>
+</div>
+
+<!-- 2. TOC -->
+<div class="slide toc-b">
+  <div class="toc-top-bar"></div><span class="label">TABLE OF CONTENTS · L19</span>
+  <div class="toc-header"><div class="toc-label">目录</div><h2 class="toc-title">今日议程</h2></div>
+  <div class="toc-list">
+    <div class="toc-item"><span class="toc-num">01</span><span class="toc-item-text">品牌愿景与AI教育使命</span></div>
+    <div class="toc-item"><span class="toc-num">02</span><span class="toc-item-text">三大核心课程体系发布</span></div>
+    <div class="toc-item"><span class="toc-num">03</span><span class="toc-item-text">教研团队与合作伙伴</span></div>
+    <div class="toc-item"><span class="toc-num">04</span><span class="toc-item-text">2026 招生计划与合作政策</span></div>
+  </div>
+  <div class="toc-accent"></div>
+  <span class="page-num">02 / 07</span>
+</div>
+
+<!-- 3. SECTION -->
+<div class="slide section-b">
+  <div class="sec-bar"></div><span class="label">SECTION BREAK · L03</span>
+  <div class="sec-content"><div class="sec-num">01</div><h2 class="sec-title">品牌愿景与<br>AI 教育使命</h2></div>
+  <span class="page-num">03 / 07</span>
+</div>
+
+<!-- 4. CONTENT -->
+<div class="slide content-b">
+  <div class="content-top-bar"></div><span class="label">CONTENT · L19</span>
+  <div class="content-title-area"><h3 class="content-title">思铺教育 · <span>品牌使命</span></h3></div>
+  <div class="content-body">
+    <div class="content-point"><span class="point-marker"></span><span class="point-text">培养具备 AI 思维的下一代创新者，从启蒙到竞赛全链路覆盖</span></div>
+    <div class="content-point"><span class="point-marker"></span><span class="point-text">以开源硬件与图形化编程降低 AI 学习门槛，让每个孩子都能触摸未来</span></div>
+    <div class="content-point"><span class="point-marker"></span><span class="point-text">对接国际顶级机器人赛事，打造中国青少年 AI 竞赛第一品牌</span></div>
+    <div class="content-point"><span class="point-marker"></span><span class="point-text">产学研深度协同，与全球顶尖高校实验室共建课程体系</span></div>
+  </div>
+  <div class="content-visual"><div class="visual-inner">🎯</div></div>
+  <span class="page-num">04 / 07</span>
+</div>
+
+<!-- 5. THREE PILLARS -->
+<div class="slide pillars-b">
+  <span class="label">FEATURES · L07</span>
+  <h3 class="pillar-header">三大核心课程体系</h3>
+  <div class="pillar-grid">
+    <div class="pillar-card"><div class="pillar-icon">🤖</div><div class="pillar-name">AI 机器人启蒙</div><div class="pillar-desc">面向 G1-G3，不插电计算思维训练，智能乌龟实物编程，在游戏中建立 AI 直觉</div></div>
+    <div class="pillar-card"><div class="pillar-icon">🔧</div><div class="pillar-name">人工智能创客 1 阶</div><div class="pillar-desc">开源硬件 + Mixly/Arduino 编程，物联网与 AI 应用结合，从零打造智能作品</div></div>
+    <div class="pillar-card"><div class="pillar-icon">🏆</div><div class="pillar-name">Matrix 竞赛机器人</div><div class="pillar-desc">ESP32 芯片驱动，图形化 + C 语言双轨编程，对接国际机器人赛事</div></div>
+  </div>
+  <span class="page-num">05 / 07</span>
+</div>
+
+<!-- 6. KPIs -->
+<div class="slide kpi-b">
+  <span class="label">DATA · L11</span>
+  <h3 class="kpi-header">思铺教育 · 核心数据</h3>
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-number">50+</div><div class="kpi-label">合作学校</div></div>
+    <div class="kpi-divider"></div>
+    <div class="kpi-card"><div class="kpi-number">10K+</div><div class="kpi-label">在读学员</div></div>
+    <div class="kpi-divider"></div>
+    <div class="kpi-card"><div class="kpi-number">98%</div><div class="kpi-label">家长满意度</div></div>
+  </div>
+  <span class="page-num">06 / 07</span>
+</div>
+
+<!-- 7. CLOSING -->
+<div class="slide close-b">
+  <div class="close-line"></div><span class="label">CLOSING · L20</span>
+  <div class="close-content">
+    <h2 class="close-headline">让每个孩子<br><span>触摸未来</span></h2>
+    <p class="close-sub">思铺教育 · 开启 AI 创新教育新时代</p>
+    <div class="close-contact"><span>🌐 stemhub.com</span><span>📧 contact@stemhub.com</span><span>📱 400-888-STEM</span></div>
+  </div>
+  <span class="page-num">07 / 07</span>
+</div>
+
+</body>
+</html>
