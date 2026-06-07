@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思铺教育 · 五行品牌设计系统</title>
+<style>
+/* ───────────── Reset ───────────── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,'Noto Sans SC',-apple-system,sans-serif;background:#050508;color:#fff;overflow-x:hidden}
+
+/* ───────────── Header ───────────── */
+.header{text-align:center;padding:60px 24px 32px;border-bottom:1px solid rgba(255,255,255,.06)}
+.header h1{font-size:52px;font-weight:900;letter-spacing:-0.03em;margin-bottom:8px}
+.header h1 span.element-label{background:linear-gradient(135deg,#7C3AED,#06B6D4,#10B981,#F59E0B,#E2E2E8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.header p{color:rgba(255,255,255,.4);font-size:16px;max-width:640px;margin:0 auto}
+
+/* ───────────── System Tabs ───────────── */
+.tabs{display:flex;justify-content:center;gap:4px;padding:20px 16px 0;flex-wrap:wrap;background:#050508}
+.tab{padding:10px 28px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;border:none;background:transparent;color:rgba(255,255,255,.4)}
+.tab:hover{color:#fff;background:rgba(255,255,255,.06)}
+.tab.active{color:#fff;background:rgba(255,255,255,.1)}
+.tab .badge{display:inline-block;margin-right:6px;font-size:12px}
+
+/* ───────────── System Panels ───────────── */
+.system-panel{display:none;padding:40px 48px 80px;max-width:1200px;margin:0 auto}
+.system-panel.active{display:block}
+
+.system-panel h2{font-size:36px;font-weight:900;margin-bottom:4px;letter-spacing:-0.02em}
+.system-panel .subtitle{font-size:15px;color:rgba(255,255,255,.4);margin-bottom:40px}
+
+/* Token grid layout */
+.token-grids{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px}
+@media(max-width:900px){.token-grids{grid-template-columns:1fr}}
+
+.card{border-radius:16px;padding:28px;background:var(--bg-card, #0D0D15);border:1px solid var(--bd, rgba(255,255,255,.06))}
+.card-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.3);margin-bottom:20px}
+
+/* ── Color Swatches ── */
+.color-grid{display:grid;gap:10px}
+.color-row{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.02)}
+.swatch{width:40px;height:40px;border-radius:10px;flex-shrink:0;border:1px solid rgba(255,255,255,.06)}
+.c-label{flex:1}
+.c-name{font-size:13px;font-weight:600;color:rgba(255,255,255,.85)}
+.c-desc{font-size:11px;color:rgba(255,255,255,.3)}
+.c-hex{font-family:'SF Mono',monospace;font-size:12px;color:rgba(255,255,255,.35);text-align:right}
+
+/* ── Typography ── */
+.typo-table{width:100%}
+.typo-row{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.typo-row:last-child{border-bottom:none}
+.typo-sample{flex:1}
+.typo-meta{text-align:right;color:rgba(255,255,255,.3);font-size:11px;font-family:'SF Mono',monospace;white-space:nowrap;margin-left:16px}
+
+/* ── Spacing ── */
+.spacing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px}
+.spacing-item{text-align:center;padding:12px}
+.spacing-bar{width:100%;border-radius:4px;margin-bottom:8px;height:var(--h,24px);background:var(--brand-primary,#7C3AED);opacity:.6}
+.spacing-label{font-size:11px;color:rgba(255,255,255,.5)}
+
+/* ── Components ── */
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.comp-grid{grid-template-columns:1fr}}
+.comp-section{margin-bottom:24px}
+.comp-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.2);margin-bottom:12px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:700;border:none;cursor:pointer;transition:all .2s;text-decoration:none;margin:0 8px 8px 0}
+.btn-primary{background:var(--brand-gradient);color:#fff}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 20px var(--glow,rgba(124,58,237,.3))}
+.btn-outline{background:transparent;border:1px solid var(--bd,#333);color:rgba(255,255,255,.7)}
+.btn-outline:hover{border-color:var(--brand-primary,#7C3AED);color:var(--brand-primary,#7C3AED)}
+.btn-ghost{background:transparent;color:rgba(255,255,255,.5)}
+.btn-ghost:hover{color:#fff;background:rgba(255,255,255,.06)}
+.btn-sm{padding:8px 18px;font-size:13px;border-radius:8px}
+.btn-lg{padding:16px 36px;font-size:16px;border-radius:12px}
+
+.tag-demo{display:inline-flex;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:600;margin:0 6px 8px 0}
+.tag-filled{background:var(--brand-primary,#7C3AED);color:#fff}
+.tag-light{background:var(--brand-glow,rgba(124,58,237,.1));color:var(--brand-primary,#7C3AED)}
+.tag-outline{border:1px solid var(--bd,#333);color:rgba(255,255,255,.5)}
+
+.card-demo{padding:20px;border-radius:14px;background:var(--bg-card,#0D0D15);border:1px solid var(--bd,rgba(255,255,255,.06));margin-bottom:16px}
+.card-demo h4{font-size:16px;font-weight:700;margin-bottom:4px;color:rgba(255,255,255,.9)}
+.card-demo p{font-size:13px;color:rgba(255,255,255,.4);line-height:1.5}
+.card-demo.glass{background:rgba(13,13,21,.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-color:var(--bd,rgba(255,255,255,.08))}
+.card-demo.glow-border{border-color:var(--brand-primary,#7C3AED);box-shadow:0 0 20px var(--glow,rgba(124,58,237,.08))}
+
+.divider{height:1px;background:rgba(255,255,255,.06);margin:24px 0;width:100%}
+
+.input-demo{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#fff;font-size:14px;outline:none;transition:border-color .2s}
+.input-demo:focus{border-color:var(--brand-primary,#7C3AED);box-shadow:0 0 0 3px var(--glow,rgba(124,58,237,.12))}
+.input-demo::placeholder{color:rgba(255,255,255,.25)}
+
+/* ───────────── Theme Variables ───────────── */
+
+/* Default: Purple / Fire */
+body{--brand-primary:#7C3AED;--brand-secondary:#A78BFA;--brand-gradient:linear-gradient(135deg,#7C3AED,#A78BFA)}
+body{--glow:rgba(124,58,237,.25);--brand-glow:rgba(124,58,237,.1);--bg-card:#0D0D15;--bd:rgba(255,255,255,.06)}
+body{--text-primary:#fff;--text-secondary:rgba(255,255,255,.78);--text-muted:rgba(255,255,255,.35)}
+
+/* Metal / 金 */
+body.metal{--brand-primary:#E2E2E8;--brand-secondary:#C0C0C8;--brand-gradient:linear-gradient(135deg,#E2E2E8,#D946EF)}
+body.metal{--glow:rgba(226,226,232,.15);--brand-glow:rgba(226,226,232,.06);--bg-card:#0D0D15;--bd:rgba(255,255,255,.06)}
+body.metal .swatch{border-color:rgba(255,255,255,.08)}
+
+/* Wood / 木 */
+body.wood{--brand-primary:#10B981;--brand-secondary:#34D399;--brand-gradient:linear-gradient(135deg,#10B981,#34D399)}
+body.wood{--glow:rgba(16,185,129,.25);--brand-glow:rgba(16,185,129,.1);--bg-card:#0D0D15;--bd:rgba(255,255,255,.06)}
+
+/* Water / 水 */
+body.water{--brand-primary:#06B6D4;--brand-secondary:#22D3EE;--brand-gradient:linear-gradient(135deg,#06B6D4,#6366F1)}
+body.water{--glow:rgba(6,182,212,.25);--brand-glow:rgba(6,182,212,.1);--bg-card:#0D0D15;--bd:rgba(255,255,255,.06)}
+
+/* Earth / 土 */
+body.earth{--brand-primary:#F59E0B;--brand-secondary:#FBBF24;--brand-gradient:linear-gradient(135deg,#F59E0B,#B45309)}
+body.earth{--glow:rgba(245,158,11,.25);--brand-glow:rgba(245,158,11,.1);--bg-card:#0D0D15;--bd:rgba(255,255,255,.06)}
+
+/* ───────────── Footer ───────────── */
+.footer{text-align:center;padding:40px;color:rgba(255,255,255,.2);font-size:13px;border-top:1px solid rgba(255,255,255,.04)}
+</style>
+</head>
+<body class="">
+
+<div class="header">
+  <h1>思铺教育 · <span class="element-label">五行品牌设计系统</span></h1>
+  <p>五套完整设计语言 — 覆盖发布、学术、路演、教育、传承全场景 · 深色科技基底 · 单元素主色</p>
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-system="metal" onclick="switchSystem('metal')"><span class="badge">🔶</span>金 · 铬金暗影</button>
+  <button class="tab" data-system="wood" onclick="switchSystem('wood')"><span class="badge">🌿</span>木 · 翠木暗境</button>
+  <button class="tab" data-system="water" onclick="switchSystem('water')"><span class="badge">💧</span>水 · 极光暗境</button>
+  <button class="tab" data-system="fire" onclick="switchSystem('fire')"><span class="badge">🔥</span>火 · 紫电星云</button>
+  <button class="tab" data-system="earth" onclick="switchSystem('earth')"><span class="badge">🪨</span>土 · 琥珀暗界</button>
+</div>
+
+<!-- ════════════ METAL ════════════ -->
+<div id="panel-metal" class="system-panel active">
+  <h2 style="color:#E2E2E8">🔶 铬金暗影</h2>
+  <div class="subtitle">Chrome Shadow · 极简奢华 · 投资路演 · Apple式克制美学</div>
+
+  <div class="token-grids">
+    <div class="card">
+      <div class="card-title">🎨 色彩体系</div>
+      <div class="color-grid">
+        <div class="color-row"><div class="swatch" style="background:#E2E2E8"></div><div class="c-label"><div class="c-name">铬金白（主色）</div><div class="c-desc">主品牌色、标题、强调元素</div></div><div class="c-hex">#E2E2E8</div></div>
+        <div class="color-row"><div class="swatch" style="background:#D946EF"></div><div class="c-label"><div class="c-name">玫紫（点缀）</div><div class="c-desc">按钮悬停、小面积强调</div></div><div class="c-hex">#D946EF</div></div>
+        <div class="color-row"><div class="swatch" style="background:#0A0A0E"></div><div class="c-label"><div class="c-name">深界黑（背景）</div><div class="c-desc">主背景色</div></div><div class="c-hex">#0A0A0E</div></div>
+        <div class="color-row"><div class="swatch" style="background:#14141C"></div><div class="c-label"><div class="c-name">铬灰（卡片）</div><div class="c-desc">卡片、次级容器</div></div><div class="c-hex">#14141C</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🔤 字体层级</div>
+      <div class="typo-table">
+        <div class="typo-row"><div style="flex:1"><div style="font-weight:900;font-size:56px;letter-spacing:-.03em;color:#E2E2E8">88</div></div><div class="typo-meta">88/900 · h1</div></div>
+        <div class="typo-row"><div style="font-weight:800;font-size:28px;color:#E2E2E8">标题层级</div><div class="typo-meta">44/800 · h2</div></div>
+        <div class="typo-row"><div style="font-weight:700;font-size:20px">内容标题</div><div class="typo-meta">32/700 · h3</div></div>
+        <div class="typo-row"><div style="font-weight:500;font-size:15px;color:rgba(255,255,255,.6)">正文段落内容样例文字</div><div class="typo-meta">26/500 · body</div></div>
+        <div class="typo-row"><div style="font-weight:600;font-size:11px;color:rgba(255,255,255,.35);letter-spacing:.06em;text-transform:uppercase">标签文字</div><div class="typo-meta">14/600 · label</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px">
+    <div class="card">
+      <div class="card-title">📏 间距规则</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+        <div><div style="height:4px;width:100%;background:#E2E2E8;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">4px 网格</span></div>
+        <div><div style="height:16px;width:100%;background:#E2E2E8;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">16px 元素</span></div>
+        <div><div style="height:28px;width:100%;background:#E2E2E8;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">28px 区块</span></div>
+        <div><div style="height:36px;width:100%;background:#E2E2E8;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">36px 卡片</span></div>
+        <div><div style="height:64px;width:100%;background:#E2E2E8;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">64px 章节</span></div>
+        <div><div style="height:80px;width:100%;background:#E2E2E8;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">80px 页面</span></div>
+      </div>
+      <div style="margin-top:16px;padding:12px;border-radius:10px;background:rgba(255,255,255,.02);font-size:13px;color:rgba(255,255,255,.5)">边距 ≥80px · 内容区 max-width:1200px · 卡片间距 36px</div>
+    </div>
+    <div class="card">
+      <div class="card-title">✨ 视觉特征</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.02)">
+          <div style="width:6px;height:6px;border-radius:50%;background:#E2E2E8"></div>
+          <span style="font-size:13px;color:rgba(255,255,255,.6)">极细白线边框 · 仅 hover 微光</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.02)">
+          <div style="width:6px;height:6px;border-radius:50%;background:#D946EF"></div>
+          <span style="font-size:13px;color:rgba(255,255,255,.6)">Title 渐变为铬金→玫紫</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.02)">
+          <div style="width:6px;height:6px;border-radius:50%;background:#E2E2E8"></div>
+          <span style="font-size:13px;color:rgba(255,255,255,.6)">大面积留白 · 克制排版</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">🧩 组件预览</div>
+    <div class="comp-grid">
+      <div>
+        <div class="comp-label">Buttons</div>
+        <button class="btn btn-primary" style="background:linear-gradient(135deg,#E2E2E8,#D946EF)">Primary</button>
+        <button class="btn btn-outline" style="border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.6)">Outline</button>
+        <button class="btn btn-ghost">Ghost</button>
+        <div style="margin-top:12px">
+          <button class="btn btn-primary btn-sm" style="background:linear-gradient(135deg,#E2E2E8,#D946EF)">小型</button>
+          <button class="btn btn-primary btn-lg" style="background:linear-gradient(135deg,#E2E2E8,#D946EF)">大型</button>
+        </div>
+      </div>
+      <div>
+        <div class="comp-label">Tags</div>
+        <span class="tag-demo tag-filled" style="background:#E2E2E8;color:#0a0a0e">Filled</span>
+        <span class="tag-demo tag-light" style="background:rgba(226,226,232,.1);color:#E2E2E8">Light</span>
+        <span class="tag-demo tag-outline" style="border-color:rgba(255,255,255,.15)">Outline</span>
+        <div class="comp-label" style="margin-top:20px">Cards</div>
+        <div class="card-demo"><h4>标准卡片</h4><p>墨色半透明深底，铬金细白线边框</p></div>
+        <div class="card-demo glass"><h4>毛玻璃卡片</h4><p>backdrop-filter 模糊效果，适合浮层</p></div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="comp-grid">
+      <div>
+        <div class="comp-label">Input</div>
+        <input class="input-demo" placeholder="输入提示文字..." style="border-color:rgba(255,255,255,.1)">
+      </div>
+      <div>
+        <div class="comp-label">Divider</div>
+        <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(226,226,232,.3),transparent);margin:16px 0"></div>
+        <div style="font-size:13px;color:rgba(255,255,255,.35);text-align:center">渐变分隔线，仅用于章节间</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ WOOD ════════════ -->
+<div id="panel-wood" class="system-panel">
+  <h2 style="color:#10B981">🌿 翠木暗境</h2>
+  <div class="subtitle">Jade Shadow · 新生勃发 · 课程展示 · 教育创新场景</div>
+
+  <div class="token-grids">
+    <div class="card">
+      <div class="card-title">🎨 色彩体系</div>
+      <div class="color-grid">
+        <div class="color-row"><div class="swatch" style="background:#10B981"></div><div class="c-label"><div class="c-name">翡翠绿（主色）</div><div class="c-desc">主品牌色、CTA 按钮、标题</div></div><div class="c-hex">#10B981</div></div>
+        <div class="color-row"><div class="swatch" style="background:#34D399"></div><div class="c-label"><div class="c-name">青柠绿（点缀）</div><div class="c-desc">hover态、数据高亮</div></div><div class="c-hex">#34D399</div></div>
+        <div class="color-row"><div class="swatch" style="background:#050508"></div><div class="c-label"><div class="c-name">极夜黑（背景）</div><div class="c-desc">主背景色</div></div><div class="c-hex">#050508</div></div>
+        <div class="color-row"><div class="swatch" style="background:#0A120E"></div><div class="c-label"><div class="c-name">暗林绿（卡片）</div><div class="c-desc">卡片、次级容器</div></div><div class="c-hex">#0A120E</div></div>
+        <div class="color-row"><div class="swatch" style="background:linear-gradient(135deg,#10B981,#34D399)"></div><div class="c-label"><div class="c-name">翠木渐变（标题）</div><div class="c-desc">标题、主按钮</div></div><div class="c-hex">渐变</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🔤 字体层级</div>
+      <div class="typo-table">
+        <div class="typo-row"><div style="flex:1"><div style="font-weight:900;font-size:56px;letter-spacing:-.03em;color:#10B981">88</div></div><div class="typo-meta">88/900 · h1</div></div>
+        <div class="typo-row"><div style="font-weight:800;font-size:28px;color:#10B981">标题层级</div><div class="typo-meta">44/800 · h2</div></div>
+        <div class="typo-row"><div style="font-weight:700;font-size:20px">内容标题</div><div class="typo-meta">32/700 · h3</div></div>
+        <div class="typo-row"><div style="font-weight:500;font-size:15px;color:rgba(255,255,255,.6)">正文段落内容样例文字</div><div class="typo-meta">26/500 · body</div></div>
+        <div class="typo-row"><div style="font-weight:600;font-size:11px;color:rgba(255,255,255,.35);letter-spacing:.06em;text-transform:uppercase">标签文字</div><div class="typo-meta">14/600 · label</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px">
+    <div class="card">
+      <div class="card-title">📏 间距规则</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+        <div><div style="height:4px;width:100%;background:#10B981;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">4px</span></div>
+        <div><div style="height:16px;width:100%;background:#10B981;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">16px</span></div>
+        <div><div style="height:28px;width:100%;background:#10B981;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">28px</span></div>
+        <div><div style="height:36px;width:100%;background:#10B981;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">36px</span></div>
+        <div><div style="height:64px;width:100%;background:#10B981;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">64px</span></div>
+        <div><div style="height:80px;width:100%;background:#10B981;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">80px</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">✨ 视觉特征</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.02)"><div style="width:6px;height:6px;border-radius:50%;background:#10B981"></div><span style="font-size:13px;color:rgba(255,255,255,.6)">绿色边框光晕 · 生机感</span></div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.02)"><div style="width:6px;height:6px;border-radius:50%;background:#34D399"></div><span style="font-size:13px;color:rgba(255,255,255,.6)">青翠渐变标题 · 科技植物感</span></div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.02)"><div style="width:6px;height:6px;border-radius:50%;background:#10B981"></div><span style="font-size:13px;color:rgba(255,255,255,.6)">适合教育创新、环保ESG、健康场景</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">🧩 组件预览</div>
+    <div class="comp-grid">
+      <div>
+        <div class="comp-label">Buttons</div>
+        <button class="btn btn-primary" style="background:linear-gradient(135deg,#10B981,#34D399)">Primary</button>
+        <button class="btn btn-outline" style="border-color:rgba(16,185,129,.3);color:#10B981">Outline</button>
+        <button class="btn btn-ghost">Ghost</button>
+      </div>
+      <div>
+        <div class="comp-label">Tags</div>
+        <span class="tag-demo tag-filled" style="background:#10B981;color:#fff">Filled</span>
+        <span class="tag-demo tag-light" style="background:rgba(16,185,129,.1);color:#10B981">Light</span>
+        <span class="tag-demo tag-outline">Outline</span>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="comp-grid">
+      <div>
+        <div class="comp-label">Cards</div>
+        <div class="card-demo"><h4>标准卡片</h4><p>暗林色底 + 绿色细边框 + hover 光晕增强</p></div>
+        <div class="card-demo glow-border"><h4>高亮卡片</h4><p>边框带绿色辉光，适合重点内容</p></div>
+      </div>
+      <div>
+        <div class="comp-label">Input</div>
+        <input class="input-demo" placeholder="输入占位文字..." style="border-color:rgba(255,255,255,.1)">
+        <div class="comp-label" style="margin-top:16px">Divider</div>
+        <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(16,185,129,.3),transparent);margin:16px 0"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ WATER ════════════ -->
+<div id="panel-water" class="system-panel">
+  <h2 style="color:#06B6D4">💧 极光暗境</h2>
+  <div class="subtitle">Aurora Dark · 冷静精准 · 学术报告 · B端商业提案</div>
+
+  <div class="token-grids">
+    <div class="card">
+      <div class="card-title">🎨 色彩体系</div>
+      <div class="color-grid">
+        <div class="color-row"><div class="swatch" style="background:#06B6D4"></div><div class="c-label"><div class="c-name">电光青（主色）</div><div class="c-desc">主品牌色、标题、链接</div></div><div class="c-hex">#06B6D4</div></div>
+        <div class="color-row"><div class="swatch" style="background:#6366F1"></div><div class="c-label"><div class="c-name">靛紫（点缀）</div><div class="c-desc">辅色、数据强调</div></div><div class="c-hex">#6366F1</div></div>
+        <div class="color-row"><div class="swatch" style="background:#050508"></div><div class="c-label"><div class="c-name">极夜黑（背景）</div><div class="c-desc">主背景色</div></div><div class="c-hex">#050508</div></div>
+        <div class="color-row"><div class="swatch" style="background:#0A0A12"></div><div class="c-label"><div class="c-name">深海蓝（卡片）</div><div class="c-desc">卡片、次级容器</div></div><div class="c-hex">#0A0A12</div></div>
+        <div class="color-row"><div class="swatch" style="background:linear-gradient(135deg,#06B6D4,#6366F1)"></div><div class="c-label"><div class="c-name">极光渐变（标题）</div><div class="c-desc">标题、主按钮</div></div><div class="c-hex">渐变</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🔤 字体层级</div>
+      <div class="typo-table">
+        <div class="typo-row"><div style="flex:1"><div style="font-weight:900;font-size:56px;letter-spacing:-.03em;color:#06B6D4">88</div></div><div class="typo-meta">88/900 · h1</div></div>
+        <div class="typo-row"><div style="font-weight:800;font-size:28px;color:#06B6D4">标题层级</div><div class="typo-meta">44/800 · h2</div></div>
+        <div class="typo-row"><div style="font-weight:700;font-size:20px">内容标题</div><div class="typo-meta">32/700 · h3</div></div>
+        <div class="typo-row"><div style="font-weight:500;font-size:15px;color:rgba(255,255,255,.6)">正文段落内容样例文字</div><div class="typo-meta">26/500 · body</div></div>
+        <div class="typo-row"><div style="font-weight:600;font-size:11px;color:rgba(255,255,255,.35);letter-spacing:.06em;text-transform:uppercase">标签文字</div><div class="typo-meta">14/600 · label</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px">
+    <div class="card">
+      <div class="card-title">📏 间距规则</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+        <div><div style="height:4px;width:100%;background:#06B6D4;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">4px</span></div>
+        <div><div style="height:16px;width:100%;background:#06B6D4;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">16px</span></div>
+        <div><div style="height:28px;width:100%;background:#06B6D4;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">28px</span></div>
+        <div><div style="height:36px;width:100%;background:#06B6D4;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">36px</span></div>
+        <div><div style="height:64px;width:100%;background:#06B6D4;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">64px</span></div>
+        <div><div style="height:80px;width:100%;background:#06B6D4;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">80px</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">✨ 视觉特征</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.02)"><div style="width:6px;height:6px;border-radius:50%;background:#06B6D4"></div><span style="font-size:13px;color:rgba(255,255,255,.6)">青蓝双色径向光 · 极光质感</span></div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.02)"><div style="width:6px;height:6px;border-radius:50%;background:#6366F1"></div><span style="font-size:13px;color:rgba(255,255,255,.6)">靛紫暗衬 · 冷静克制</span></div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.02)"><div style="width:6px;height:6px;border-radius:50%;background:#06B6D4"></div><span style="font-size:13px;color:rgba(255,255,255,.6)">适合数据展示、严谨学术场景</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">🧩 组件预览</div>
+    <div class="comp-grid">
+      <div>
+        <div class="comp-label">Buttons</div>
+        <button class="btn btn-primary" style="background:linear-gradient(135deg,#06B6D4,#6366F1)">Primary</button>
+        <button class="btn btn-outline" style="border-color:rgba(6,182,212,.3);color:#06B6D4">Outline</button>
+        <button class="btn btn-ghost">Ghost</button>
+      </div>
+      <div>
+        <div class="comp-label">Tags</div>
+        <span class="tag-demo tag-filled" style="background:#06B6D4">Filled</span>
+        <span class="tag-demo tag-light" style="background:rgba(6,182,212,.1);color:#06B6D4">Light</span>
+        <span class="tag-demo tag-outline">Outline</span>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="comp-grid">
+      <div>
+        <div class="comp-label">Cards</div>
+        <div class="card-demo"><h4>标准卡片</h4><p>深海蓝底 + 青色细边 + 极光数据风格</p></div>
+        <div class="card-demo glow-border"><h4>高亮卡片</h4><p>边框带青色辉光，适合重点数据</p></div>
+      </div>
+      <div>
+        <div class="comp-label">Input</div>
+        <input class="input-demo" placeholder="输入占位文字..." style="border-color:rgba(255,255,255,.1)">
+        <div class="comp-label" style="margin-top:16px">Divider</div>
+        <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(6,182,212,.3),transparent);margin:16px 0"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ FIRE ════════════ -->
+<div id="panel-fire" class="system-panel">
+  <h2 style="color:#7C3AED">🔥 紫电星云</h2>
+  <div class="subtitle">Purple Nebula · 科技冲击 · 产品发布会 · 科技峰会 · 视觉焦点</div>
+
+  <div class="token-grids">
+    <div class="card">
+      <div class="card-title">🎨 色彩体系</div>
+      <div class="color-grid">
+        <div class="color-row"><div class="swatch" style="background:#7C3AED"></div><div class="c-label"><div class="c-name">紫电（主色）</div><div class="c-desc">主品牌色、标题、CTA</div></div><div class="c-hex">#7C3AED</div></div>
+        <div class="color-row"><div class="swatch" style="background:#A78BFA"></div><div class="c-label"><div class="c-name">浅紫（辅色）</div><div class="c-desc">hover态、渐变过渡</div></div><div class="c-hex">#A78BFA</div></div>
+        <div class="color-row"><div class="swatch" style="background:#F59E0B"></div><div class="c-label"><div class="c-name">琥珀金（点缀）</div><div class="c-desc">高亮、星星装饰</div></div><div class="c-hex">#F59E0B</div></div>
+        <div class="color-row"><div class="swatch" style="background:#08080B"></div><div class="c-label"><div class="c-name">星云黑（背景）</div><div class="c-desc">主背景色</div></div><div class="c-hex">#08080B</div></div>
+        <div class="color-row"><div class="swatch" style="background:#12121A"></div><div class="c-label"><div class="c-name">暗紫灰（卡片）</div><div class="c-desc">卡片、次级容器</div></div><div class="c-hex">#12121A</div></div>
+        <div class="color-row"><div class="swatch" style="background:linear-gradient(135deg,#7C3AED,#A78BFA,#C084FC)"></div><div class="c-label"><div class="c-name">紫电渐变（标题）</div><div class="c-desc">标题、主按钮</div></div><div class="c-hex">渐变</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🔤 字体层级</div>
+      <div class="typo-table">
+        <div class="typo-row"><div style="flex:1"><div style="font-weight:900;font-size:56px;letter-spacing:-.03em;background:linear-gradient(135deg,#7C3AED,#A78BFA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">88</div></div><div class="typo-meta">88/900 · h1</div></div>
+        <div class="typo-row"><div style="font-weight:800;font-size:28px;color:#7C3AED">标题层级</div><div class="typo-meta">44/800 · h2</div></div>
+        <div class="typo-row"><div style="font-weight:700;font-size:20px">内容标题</div><div class="typo-meta">32/700 · h3</div></div>
+        <div class="typo-row"><div style="font-weight:500;font-size:15px;color:rgba(255,255,255,.6)">正文段落内容样例文字</div><div class="typo-meta">26/500 · body</div></div>
+        <div class="typo-row"><div style="font-weight:600;font-size:11px;color:rgba(255,255,255,.35);letter-spacing:.06em;text-transform:uppercase">标签文字</div><div class="typo-meta">14/600 · label</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px">
+    <div class="card">
+      <div class="card-title">📏 间距规则</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+        <div><div style="height:4px;width:100%;background:#7C3AED;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">4px</span></div>
+        <div><div style="height:16px;width:100%;background:#7C3AED;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">16px</span></div>
+        <div><div style="height:28px;width:100%;background:#7C3AED;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">28px</span></div>
+        <div><div style="height:36px;width:100%;background:#7C3AED;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">36px</span></div>
+        <div><div style="height:64px;width:100%;background:#7C3AED;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">64px</span></div>
+        <div><div style="height:80px;width:100%;background:#7C3AED;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">80px</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">✨ 视觉特征</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.02)"><div style="width:6px;height:6px;border-radius:50%;background:#7C3AED"></div><span style="font-size:13px;color:rgba(255,255,255,.6)">紫色径向光晕背景</span></div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.02)"><div style="width:6px;height:6px;border-radius:50%;background:#F59E0B"></div><span style="font-size:13px;color:rgba(255,255,255,.6)">琥珀暖色点缀 · 星空氛围</span></div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.02)"><div style="width:6px;height:6px;border-radius:50%;background:#7C3AED"></div><span style="font-size:13px;color:rgba(255,255,255,.6)">霓虹光效 · 高视觉冲击力</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">🧩 组件预览</div>
+    <div class="comp-grid">
+      <div>
+        <div class="comp-label">Buttons</div>
+        <button class="btn btn-primary" style="background:linear-gradient(135deg,#7C3AED,#A78BFA)">Primary</button>
+        <button class="btn btn-outline" style="border-color:rgba(124,58,237,.3);color:#7C3AED">Outline</button>
+        <button class="btn btn-ghost">Ghost</button>
+        <div style="margin-top:12px"><button class="btn btn-primary btn-sm" style="background:linear-gradient(135deg,#7C3AED,#A78BFA)">小型</button></div>
+      </div>
+      <div>
+        <div class="comp-label">Tags</div>
+        <span class="tag-demo tag-filled" style="background:#7C3AED">Filled</span>
+        <span class="tag-demo tag-light" style="background:rgba(124,58,237,.1);color:#7C3AED">Light</span>
+        <span class="tag-demo tag-outline">Outline</span>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="comp-grid">
+      <div>
+        <div class="comp-label">Cards</div>
+        <div class="card-demo"><h4>标准卡片</h4><p>暗紫灰底 + 紫色细边框 + hover 光晕</p></div>
+        <div class="card-demo glass"><h4>毛玻璃卡片</h4><p>半透明 + 背模糊，适用于发布会</p></div>
+      </div>
+      <div>
+        <div class="comp-label">Input</div>
+        <input class="input-demo" placeholder="输入占位文字..." style="border-color:rgba(255,255,255,.1)">
+        <div class="comp-label" style="margin-top:16px">Divider</div>
+        <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(124,58,237,.3),transparent);margin:16px 0"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ EARTH ════════════ -->
+<div id="panel-earth" class="system-panel">
+  <h2 style="color:#F59E0B">🪨 琥珀暗界</h2>
+  <div class="subtitle">Amber Realm · 沉稳厚重 · 品牌传承 · 年度总结 · 企业内训</div>
+
+  <div class="token-grids">
+    <div class="card">
+      <div class="card-title">🎨 色彩体系</div>
+      <div class="color-grid">
+        <div class="color-row"><div class="swatch" style="background:#F59E0B"></div><div class="c-label"><div class="c-name">琥珀金（主色）</div><div class="c-desc">主品牌色、标题、CTA</div></div><div class="c-hex">#F59E0B</div></div>
+        <div class="color-row"><div class="swatch" style="background:#FBBF24"></div><div class="c-label"><div class="c-name">浅琥珀（点缀）</div><div class="c-desc">hover态、数据高亮</div></div><div class="c-hex">#FBBF24</div></div>
+        <div class="color-row"><div class="swatch" style="background:#B45309"></div><div class="c-label"><div class="c-name">古铜（深色）</div><div class="c-desc">渐变终点、图标底色</div></div><div class="c-hex">#B45309</div></div>
+        <div class="color-row"><div class="swatch" style="background:#080806"></div><div class="c-label"><div class="c-name">焦土黑（背景）</div><div class="c-desc">主背景色</div></div><div class="c-hex">#080806</div></div>
+        <div class="color-row"><div class="swatch" style="background:#12100A"></div><div class="c-label"><div class="c-name">黄土灰（卡片）</div><div class="c-desc">卡片、次级容器</div></div><div class="c-hex">#12100A</div></div>
+        <div class="color-row"><div class="swatch" style="background:linear-gradient(135deg,#F59E0B,#B45309)"></div><div class="c-label"><div class="c-name">琥珀渐变（标题）</div><div class="c-desc">标题、主按钮</div></div><div class="c-hex">渐变</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">🔤 字体层级</div>
+      <div class="typo-table">
+        <div class="typo-row"><div style="flex:1"><div style="font-weight:900;font-size:56px;letter-spacing:-.03em;background:linear-gradient(135deg,#F59E0B,#B45309);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">88</div></div><div class="typo-meta">88/900 · h1</div></div>
+        <div class="typo-row"><div style="font-weight:800;font-size:28px;color:#F59E0B">标题层级</div><div class="typo-meta">44/800 · h2</div></div>
+        <div class="typo-row"><div style="font-weight:700;font-size:20px">内容标题</div><div class="typo-meta">32/700 · h3</div></div>
+        <div class="typo-row"><div style="font-weight:500;font-size:15px;color:rgba(255,255,255,.6)">正文段落内容样例文字</div><div class="typo-meta">26/500 · body</div></div>
+        <div class="typo-row"><div style="font-weight:600;font-size:11px;color:rgba(255,255,255,.35);letter-spacing:.06em;text-transform:uppercase">标签文字</div><div class="typo-meta">14/600 · label</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px">
+    <div class="card">
+      <div class="card-title">📏 间距规则</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+        <div><div style="height:4px;width:100%;background:#F59E0B;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">4px</span></div>
+        <div><div style="height:16px;width:100%;background:#F59E0B;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">16px</span></div>
+        <div><div style="height:28px;width:100%;background:#F59E0B;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">28px</span></div>
+        <div><div style="height:36px;width:100%;background:#F59E0B;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">36px</span></div>
+        <div><div style="height:64px;width:100%;background:#F59E0B;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">64px</span></div>
+        <div><div style="height:80px;width:100%;background:#F59E0B;opacity:.4;border-radius:2px;margin-bottom:4px"></div><span style="font-size:11px;color:rgba(255,255,255,.4)">80px</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">✨ 视觉特征</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.02)"><div style="width:6px;height:6px;border-radius:50%;background:#F59E0B"></div><span style="font-size:13px;color:rgba(255,255,255,.6)">琥珀暖光 · 大地沉稳气质</span></div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.02)"><div style="width:6px;height:6px;border-radius:50%;background:#B45309"></div><span style="font-size:13px;color:rgba(255,255,255,.6)">古铜渐变 · 历史厚重感</span></div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.02)"><div style="width:6px;height:6px;border-radius:50%;background:#F59E0B"></div><span style="font-size:13px;color:rgba(255,255,255,.6)">适合品牌传承、企业内训、年度报告</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-title">🧩 组件预览</div>
+    <div class="comp-grid">
+      <div>
+        <div class="comp-label">Buttons</div>
+        <button class="btn btn-primary" style="background:linear-gradient(135deg,#F59E0B,#B45309);color:#0a0a0e">Primary</button>
+        <button class="btn btn-outline" style="border-color:rgba(245,158,11,.3);color:#F59E0B">Outline</button>
+        <button class="btn btn-ghost">Ghost</button>
+      </div>
+      <div>
+        <div class="comp-label">Tags</div>
+        <span class="tag-demo tag-filled" style="background:#F59E0B;color:#0a0a0e">Filled</span>
+        <span class="tag-demo tag-light" style="background:rgba(245,158,11,.1);color:#F59E0B">Light</span>
+        <span class="tag-demo tag-outline">Outline</span>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="comp-grid">
+      <div>
+        <div class="comp-label">Cards</div>
+        <div class="card-demo"><h4>标准卡片</h4><p>黄土灰底 + 琥珀金边 + 暖光 hover</p></div>
+        <div class="card-demo glow-border"><h4>高亮卡片</h4><p>琥珀色辉光边框，适合主推内容</p></div>
+      </div>
+      <div>
+        <div class="comp-label">Input</div>
+        <input class="input-demo" placeholder="输入占位文字..." style="border-color:rgba(255,255,255,.1)">
+        <div class="comp-label" style="margin-top:16px">Divider</div>
+        <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(245,158,11,.3),transparent);margin:16px 0"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  StemHub · 思铺教育 Brand Design System · 五行 Wǔ Xíng Collection
+</div>
+
+<script>
+function switchSystem(system) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.system-panel').forEach(p => p.classList.remove('active'));
+  document.querySelector(`.tab[data-system="${system}"]`).classList.add('active');
+  document.getElementById(`panel-${system}`).classList.add('active');
+  document.body.className = system;
+}
+// Default: show wood (first non-metal)
+window.onload = () => { switchSystem('wood'); switchSystem('metal'); }
+</script>
+</body>
+</html>

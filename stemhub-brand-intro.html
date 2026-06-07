@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思铺教育 · 五行品牌设计系统 · 介绍</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,'Noto Sans SC',-apple-system,sans-serif;background:#050508;color:#fff;overflow-x:hidden}
+
+/* Slide wrapper */
+.slide{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:80px 64px;position:relative;border-bottom:1px solid rgba(255,255,255,.04)}
+.slide-inner{max-width:1000px;margin:0 auto;width:100%}
+
+/* Navigation */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:center;gap:4px;padding:12px 24px;background:rgba(5,5,8,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav a{text-decoration:none;padding:6px 14px;border-radius:8px;font-size:12px;font-weight:600;color:rgba(255,255,255,.4);transition:all .2s}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav a.active{color:#7C3AED}
+.controls{position:fixed;bottom:32px;right:32px;display:flex;gap:8px;z-index:100}
+.controls button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.1);background:rgba(5,5,8,.85);color:#fff;font-size:18px;cursor:pointer;transition:all .2s;backdrop-filter:blur(12px)}
+.controls button:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+.page-indicator{position:fixed;bottom:36px;left:50%;transform:translateX(-50%);z-index:100;font-size:13px;color:rgba(255,255,255,.3);font-family:'SF Mono',monospace;background:rgba(5,5,8,.7);padding:6px 20px;border-radius:20px;backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.06)}
+
+/* Slide 1 - Cover */
+.cover .logo{font-size:14px;font-weight:600;color:rgba(255,255,255,.4);margin-bottom:24px;letter-spacing:.05em;text-transform:uppercase}
+.cover h1{font-size:80px;font-weight:900;line-height:1;letter-spacing:-0.03em;margin-bottom:16px}
+.cover h1 span.gradient{background:linear-gradient(135deg,#7C3AED,#06B6D4,#10B981,#F59E0B,#E2E2E8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cover .sub{font-size:24px;color:rgba(255,255,255,.45);font-weight:400;margin-bottom:48px}
+.cover .meta{display:flex;gap:32px;font-size:15px;color:rgba(255,255,255,.3)}
+.cover .bg-glow{position:absolute;width:600px;height:600px;border-radius:50%;right:-200px;top:-200px;background:radial-gradient(circle,rgba(124,58,237,.08),transparent 70%);pointer-events:none}
+
+/* Section headers */
+.tagline{font-size:13px;font-weight:700;color:#7C3AED;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+h2{font-size:48px;font-weight:900;letter-spacing:-0.02em;margin-bottom:12px}
+h2 .hl{display:inline;background:none;-webkit-background-clip:text;-webkit-text-fill-color:currentColor}
+.subtitle-lg{font-size:18px;color:rgba(255,255,255,.45);margin-bottom:48px;max-width:600px}
+
+/* System cards grid */
+.sys-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:8px}
+@media(max-width:900px){.sys-grid{grid-template-columns:1fr 1fr}}
+.sys-card{background:#0D0D15;border-radius:16px;padding:28px 24px;position:relative;overflow:hidden;transition:all .3s}
+.sys-card:hover{transform:translateY(-4px);background:#111122}
+.sys-card .emoji{font-size:28px;margin-bottom:12px}
+.sys-card .sname{font-size:20px;font-weight:800;margin-bottom:4px}
+.sys-card .sen{font-size:12px;color:rgba(255,255,255,.4);margin-bottom:12px}
+.sys-card .chex{font-family:'SF Mono',monospace;font-size:12px;font-weight:600;margin-bottom:8px}
+.sys-card .desc{font-size:13px;color:rgba(255,255,255,.5);line-height:1.5}
+.sys-card .glow{position:absolute;width:80px;height:80px;border-radius:50%;top:-20px;right:-20px;filter:blur(30px);opacity:.12}
+
+/* Color bar */
+.color-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:32px 0}
+.color-bar div{flex:1}
+
+/* Two-column */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:8px}
+@media(max-width:800px){.two-col{grid-template-columns:1fr}}
+.col-left h3{font-size:28px;font-weight:800;margin-bottom:16px}
+.col-left p{font-size:15px;color:rgba(255,255,255,.55);line-height:1.7;margin-bottom:16px}
+
+/* Scene mapping */
+.scene-list{display:flex;flex-direction:column;gap:12px}
+.scene-item{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:12px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04)}
+.scene-item .s-badge{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.scene-item .s-content{flex:1}
+.scene-item .s-title{font-size:15px;font-weight:700;margin-bottom:2px}
+.scene-item .s-sub{font-size:13px;color:rgba(255,255,255,.4)}
+.scene-item .s-tag{font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;white-space:nowrap}
+
+/* Usage cards */
+.usage-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:800px){.usage-grid{grid-template-columns:1fr}}
+.usage-card{padding:20px;border-radius:12px;background:#0D0D15;border:1px solid rgba(255,255,255,.06)}
+.usage-card .ucode{font-family:'SF Mono',monospace;font-size:13px;background:rgba(255,255,255,.04);padding:8px 14px;border-radius:8px;margin:8px 0;color:rgba(255,255,255,.7)}
+.usage-card .ulabel{font-size:12px;font-weight:700;color:rgba(255,255,255,.3);margin-bottom:8px}
+
+/* Footer */
+.footer{text-align:center;padding:80px 40px;color:rgba(255,255,255,.2);font-size:14px}
+.footer .big{font-size:32px;font-weight:900;margin-bottom:16px;letter-spacing:-0.02em}
+</style>
+</head>
+<body>
+
+<div class="nav" id="topnav">
+  <a href="#s1" class="active">封面</a>
+  <a href="#s2">五行总览</a>
+  <a href="#s3">色彩系统</a>
+  <a href="#s4">场景匹配</a>
+  <a href="#s5">使用指南</a>
+  <a href="#s6">组件库</a>
+  <a href="#s7">GitHub</a>
+  <a href="#s8">IMA</a>
+</div>
+
+<div class="page-indicator" id="pageInd">1 / 8</div>
+
+<div class="controls">
+  <button onclick="prevSlide()" title="上一页">&#8592;</button>
+  <button onclick="nextSlide()" title="下一页">&#8594;</button>
+</div>
+
+<!-- ════ Slide 1: Cover ════ -->
+<div class="slide cover" id="s1">
+  <div class="bg-glow"></div>
+  <div class="slide-inner">
+    <div class="logo">StemHub · 思铺教育</div>
+    <h1><span class="gradient">五行品牌设计系统</span></h1>
+    <div class="sub">W&#468; X&#237;ng Brand Design System — 5 Elements × Tech Dark</div>
+    <div class="meta">
+      <span>5 套完整设计语言</span>
+      <span>黑色科技基底</span>
+      <span>全场景覆盖</span>
+      <span>2026.07</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════ Slide 2: Overview ════ -->
+<div class="slide" id="s2">
+  <div class="slide-inner">
+    <div class="tagline">五行总览</div>
+    <h2>五色 · 五行 · 五场景</h2>
+    <div class="subtitle-lg">一套黑色基底，五种色彩灵魂。覆盖品牌、产品、学术、讲座、内训五大场景。</div>
+    <div class="sys-grid">
+      <div class="sys-card">
+        <div class="glow" style="background:#E2E2E8"></div>
+        <div class="emoji">🔶</div>
+        <div class="sname" style="color:#E2E2E8">铬金暗影</div>
+        <div class="sen">金 · Metal</div>
+        <div class="chex" style="color:#E2E2E8">#E2E2E8</div>
+        <div class="desc">极简奢华，Apple式克制美学。品牌宣讲、投资路演、高端提案。</div>
+      </div>
+      <div class="sys-card">
+        <div class="glow" style="background:#10B981"></div>
+        <div class="emoji">🌿</div>
+        <div class="sname" style="color:#10B981">翠木暗境</div>
+        <div class="sen">木 · Wood</div>
+        <div class="chex" style="color:#10B981">#10B981</div>
+        <div class="desc">新生勃发，翡翠绿传递教育温度。课程展示、公开讲座、家长会。</div>
+      </div>
+      <div class="sys-card">
+        <div class="glow" style="background:#06B6D4"></div>
+        <div class="emoji">💧</div>
+        <div class="sname" style="color:#06B6D4">极光暗境</div>
+        <div class="sen">水 · Water</div>
+        <div class="chex" style="color:#06B6D4">#06B6D4</div>
+        <div class="desc">冷静精准，极光青蓝风。学术报告、B端提案、数据分析。</div>
+      </div>
+      <div class="sys-card">
+        <div class="glow" style="background:#7C3AED"></div>
+        <div class="emoji">🔥</div>
+        <div class="sname" style="color:#7C3AED">紫电星云</div>
+        <div class="sen">火 · Fire</div>
+        <div class="chex" style="color:#7C3AED">#7C3AED</div>
+        <div class="desc">科技冲击，紫色霓虹光效。产品发布、科技峰会、竞赛包装。</div>
+      </div>
+      <div class="sys-card">
+        <div class="glow" style="background:#F59E0B"></div>
+        <div class="emoji">🪨</div>
+        <div class="sname" style="color:#F59E0B">琥珀暗界</div>
+        <div class="sen">土 · Earth</div>
+        <div class="chex" style="color:#F59E0B">#F59E0B</div>
+        <div class="desc">沉稳厚重，琥珀暖光。企业内训、年度总结、品牌传承。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ Slide 3: Color System ════ -->
+<div class="slide" id="s3">
+  <div class="slide-inner">
+    <div class="tagline">色彩体系</div>
+    <h2>黑底 · 单元素主色 · 双色点缀</h2>
+    <div class="subtitle-lg">每套仅用 3-4 个核心色值，通过比例控制视觉层级，确保品牌统一不分裂。</div>
+    <div class="color-bar">
+      <div style="background:#E2E2E8"></div>
+      <div style="background:#10B981"></div>
+      <div style="background:#06B6D4"></div>
+      <div style="background:#7C3AED"></div>
+      <div style="background:#F59E0B"></div>
+    </div>
+    <div class="sys-grid" style="margin-top:24px">
+      <div style="padding:16px;border-radius:12px;background:#0D0D15">
+        <div style="font-size:12px;color:rgba(255,255,255,.4);margin-bottom:8px">金 · 铬金暗影</div>
+        <div><span style="display:inline-block;width:20px;height:20px;border-radius:6px;background:#E2E2E8;margin-right:8px;vertical-align:middle"></span><span style="font-size:12px;font-family:monospace;color:rgba(255,255,255,.6)">#E2E2E8</span></div>
+        <div style="margin-top:4px"><span style="display:inline-block;width:20px;height:20px;border-radius:6px;background:#D946EF;margin-right:8px;vertical-align:middle"></span><span style="font-size:12px;font-family:monospace;color:rgba(255,255,255,.6)">#D946EF 点缀</span></div>
+      </div>
+      <div style="padding:16px;border-radius:12px;background:#0D0D15">
+        <div style="font-size:12px;color:rgba(255,255,255,.4);margin-bottom:8px">木 · 翠木暗境</div>
+        <div><span style="display:inline-block;width:20px;height:20px;border-radius:6px;background:#10B981;margin-right:8px;vertical-align:middle"></span><span style="font-size:12px;font-family:monospace;color:rgba(255,255,255,.6)">#10B981</span></div>
+        <div style="margin-top:4px"><span style="display:inline-block;width:20px;height:20px;border-radius:6px;background:#34D399;margin-right:8px;vertical-align:middle"></span><span style="font-size:12px;font-family:monospace;color:rgba(255,255,255,.6)">#34D399 点缀</span></div>
+      </div>
+      <div style="padding:16px;border-radius:12px;background:#0D0D15">
+        <div style="font-size:12px;color:rgba(255,255,255,.4);margin-bottom:8px">水 · 极光暗境</div>
+        <div><span style="display:inline-block;width:20px;height:20px;border-radius:6px;background:#06B6D4;margin-right:8px;vertical-align:middle"></span><span style="font-size:12px;font-family:monospace;color:rgba(255,255,255,.6)">#06B6D4</span></div>
+        <div style="margin-top:4px"><span style="display:inline-block;width:20px;height:20px;border-radius:6px;background:#6366F1;margin-right:8px;vertical-align:middle"></span><span style="font-size:12px;font-family:monospace;color:rgba(255,255,255,.6)">#6366F1 点缀</span></div>
+      </div>
+      <div style="padding:16px;border-radius:12px;background:#0D0D15">
+        <div style="font-size:12px;color:rgba(255,255,255,.4);margin-bottom:8px">火 · 紫电星云</div>
+        <div><span style="display:inline-block;width:20px;height:20px;border-radius:6px;background:#7C3AED;margin-right:8px;vertical-align:middle"></span><span style="font-size:12px;font-family:monospace;color:rgba(255,255,255,.6)">#7C3AED</span></div>
+        <div style="margin-top:4px"><span style="display:inline-block;width:20px;height:20px;border-radius:6px;background:#F59E0B;margin-right:8px;vertical-align:middle"></span><span style="font-size:12px;font-family:monospace;color:rgba(255,255,255,.6)">#F59E0B 点缀</span></div>
+      </div>
+      <div style="padding:16px;border-radius:12px;background:#0D0D15">
+        <div style="font-size:12px;color:rgba(255,255,255,.4);margin-bottom:8px">土 · 琥珀暗界</div>
+        <div><span style="display:inline-block;width:20px;height:20px;border-radius:6px;background:#F59E0B;margin-right:8px;vertical-align:middle"></span><span style="font-size:12px;font-family:monospace;color:rgba(255,255,255,.6)">#F59E0B</span></div>
+        <div style="margin-top:4px"><span style="display:inline-block;width:20px;height:20px;border-radius:6px;background:#B45309;margin-right:8px;vertical-align:middle"></span><span style="font-size:12px;font-family:monospace;color:rgba(255,255,255,.6)">#B45309 点缀</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ Slide 4: Scene Mapping ════ -->
+<div class="slide" id="s4">
+  <div class="slide-inner">
+    <div class="tagline">场景匹配</div>
+    <h2>用对颜色，事半功倍</h2>
+    <div class="subtitle-lg">每个场景推荐最合适的设计语言，让品牌传达更精准。</div>
+    <div class="scene-list">
+      <div class="scene-item">
+        <div class="s-badge" style="background:rgba(226,226,232,.1);color:#E2E2E8">🔶</div>
+        <div class="s-content">
+          <div class="s-title">品牌宣传 — 金 · 铬金暗影</div>
+          <div class="s-sub">品牌画册、招商手册、路演材料。高端质感传递"有品位"。</div>
+        </div>
+        <div class="s-tag" style="background:rgba(226,226,232,.1);color:#E2E2E8">极简奢华</div>
+      </div>
+      <div class="scene-item">
+        <div class="s-badge" style="background:rgba(124,58,237,.1);color:#7C3AED">🔥</div>
+        <div class="s-content">
+          <div class="s-title">产品课程方案 — 火 · 紫电星云</div>
+          <div class="s-sub">课程包装、AI产品发布、竞赛方案。霓虹光效抓眼球。</div>
+        </div>
+        <div class="s-tag" style="background:rgba(124,58,237,.1);color:#7C3AED">科技冲击</div>
+      </div>
+      <div class="scene-item">
+        <div class="s-badge" style="background:rgba(6,182,212,.1);color:#06B6D4">💧</div>
+        <div class="s-content">
+          <div class="s-title">学校科创空间 — 水 · 极光暗境</div>
+          <div class="s-sub">实验室方案书、STEM空间设计。极光冷调传递"高端实验室"。</div>
+        </div>
+        <div class="s-tag" style="background:rgba(6,182,212,.1);color:#06B6D4">冷静精准</div>
+      </div>
+      <div class="scene-item">
+        <div class="s-badge" style="background:rgba(16,185,129,.1);color:#10B981">🌿</div>
+        <div class="s-content">
+          <div class="s-title">对外讲座分享 — 木 · 翠木暗境</div>
+          <div class="s-sub">公开课、家长会、行业论坛。翡翠绿亲和、有教育温度。</div>
+        </div>
+        <div class="s-tag" style="background:rgba(16,185,129,.1);color:#10B981">亲和易传达</div>
+      </div>
+      <div class="scene-item">
+        <div class="s-badge" style="background:rgba(245,158,11,.1);color:#F59E0B">🪨</div>
+        <div class="s-content">
+          <div class="s-title">企业内训 — 土 · 琥珀暗界</div>
+          <div class="s-sub">ESG培训、教师发展、年度总结。琥珀暖光沉稳专业。</div>
+        </div>
+        <div class="s-tag" style="background:rgba(245,158,11,.1);color:#F59E0B">沉稳厚重</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ Slide 5: Usage Guide ════ -->
+<div class="slide" id="s5">
+  <div class="slide-inner">
+    <div class="tagline">使用指南</div>
+    <h2>如何在 WorkBuddy 中调用</h2>
+    <div class="subtitle-lg">三句话即可切换整套品牌视觉，无需手动调色。</div>
+    <div class="usage-grid">
+      <div class="usage-card">
+        <div class="ulabel">🎯 调用指定系统</div>
+        <div class="ucode">"用思铺品牌系统金设计一张投资路演幻灯片"</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.4);margin-top:8px">自动加载 铬金暗影 的色板、字体、组件规范</div>
+      </div>
+      <div class="usage-card">
+        <div class="ulabel">🌿 按场景匹配</div>
+        <div class="ucode">"用思铺品牌系统暗做学术报告的PPT"</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.4);margin-top:8px">按场景选择对应系统，例如"暗"=极光暗境=学术场景</div>
+      </div>
+      <div class="usage-card">
+        <div class="ulabel">🔥 按元素名称触发</div>
+        <div class="ucode">"我要火风格的课程海报"</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.4);margin-top:8px">五元素：金木水火土，直接说哪个元素即可</div>
+      </div>
+      <div class="usage-card">
+        <div class="ulabel">🎨 新建内容时指定</div>
+        <div class="ucode">"用翠木暗境风格给家长会做一页封面"</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.4);margin-top:8px">技能自动注入对应品牌的 CSS Token 和组件规范</div>
+      </div>
+    </div>
+    <div style="margin-top:24px;padding:20px;border-radius:12px;background:rgba(124,58,237,.06);border:1px solid rgba(124,58,237,.15)">
+      <div style="font-size:14px;font-weight:700;color:#A78BFA;margin-bottom:4px">💡 技能触发词速查表</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px;font-size:13px">
+        <div style="padding:10px;border-radius:8px;background:rgba(255,255,255,.02)"><strong style="color:#E2E2E8">铬金暗影</strong><br><span style="color:rgba(255,255,255,.4)">金 · chrome · 金色</span></div>
+        <div style="padding:10px;border-radius:8px;background:rgba(255,255,255,.02)"><strong style="color:#10B981">翠木暗境</strong><br><span style="color:rgba(255,255,255,.4)">木 · wood · 绿色</span></div>
+        <div style="padding:10px;border-radius:8px;background:rgba(255,255,255,.02)"><strong style="color:#06B6D4">极光暗境</strong><br><span style="color:rgba(255,255,255,.4)">水 · 青色 · cyan</span></div>
+        <div style="padding:10px;border-radius:8px;background:rgba(255,255,255,.02)"><strong style="color:#7C3AED">紫电星云</strong><br><span style="color:rgba(255,255,255,.4)">火 · purple · 紫色</span></div>
+        <div style="padding:10px;border-radius:8px;background:rgba(255,255,255,.02)"><strong style="color:#F59E0B">琥珀暗界</strong><br><span style="color:rgba(255,255,255,.4)">土 · earth · 琥珀</span></div>
+        <div style="padding:10px;border-radius:8px;background:rgba(255,255,255,.02)"><strong style="color:#fff">通用风格</strong><br><span style="color:rgba(255,255,255,.4)">"用思铺品牌做..."</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ Slide 6: Component Library Preview ════ -->
+<div class="slide" id="s6">
+  <div class="slide-inner">
+    <div class="tagline">组件库预览</div>
+    <h2>统一组件 · 五色换肤</h2>
+    <div class="subtitle-lg">所有系统共享组件结构，仅通过 CSS 变量切换品牌色。一键换肤。</div>
+    <div class="two-col">
+      <div>
+        <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,.3);margin-bottom:12px">BUTTONS</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
+          <div style="padding:10px 24px;border-radius:10px;background:linear-gradient(135deg,#7C3AED,#A78BFA);font-size:13px;font-weight:700">Primary</div>
+          <div style="padding:10px 24px;border-radius:10px;border:1px solid rgba(124,58,237,.3);font-size:13px;font-weight:700;color:#7C3AED">Outline</div>
+          <div style="padding:10px 24px;border-radius:10px;font-size:13px;color:rgba(255,255,255,.5)">Ghost</div>
+        </div>
+        <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,.3);margin-bottom:12px">TAGS</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
+          <div style="padding:4px 14px;border-radius:20px;background:#7C3AED;font-size:12px;font-weight:600">Filled</div>
+          <div style="padding:4px 14px;border-radius:20px;background:rgba(124,58,237,.1);color:#7C3AED;font-size:12px;font-weight:600">Light</div>
+          <div style="padding:4px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.15);font-size:12px;font-weight:600;color:rgba(255,255,255,.5)">Outline</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,.3);margin-bottom:12px">CARDS</div>
+        <div style="padding:20px;border-radius:14px;background:#0D0D15;border:1px solid rgba(255,255,255,.06);margin-bottom:12px">
+          <div style="font-size:15px;font-weight:700;margin-bottom:4px">标准卡片</div>
+          <div style="font-size:13px;color:rgba(255,255,255,.4)">深色半透明底 + 品牌色细边框</div>
+        </div>
+        <div style="padding:20px;border-radius:14px;background:rgba(13,13,21,.6);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08)">
+          <div style="font-size:15px;font-weight:700;margin-bottom:4px">毛玻璃卡片</div>
+          <div style="font-size:13px;color:rgba(255,255,255,.4)">backdrop-filter 模糊，适合弹层浮层</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:16px;padding:16px;border-radius:12px;background:rgba(255,255,255,.02);text-align:center;font-size:13px;color:rgba(255,255,255,.4)">
+      完整设计系统展示：<strong>stemhub-5design-system.html</strong> — 含5套系统的完整 Token、字体、间距、组件
+    </div>
+  </div>
+</div>
+
+<!-- ════ Slide 7: GitHub ════ -->
+<div class="slide" id="s7">
+  <div class="slide-inner">
+    <div class="tagline">版本管理</div>
+    <h2>GitHub 开源仓库</h2>
+    <div class="subtitle-lg">全部技能文件托管在 GitHub，可一键 clone 到任意设备。</div>
+    <div style="padding:32px;border-radius:16px;background:#0D0D15;border:1px solid rgba(255,255,255,.06)">
+      <div style="font-family:'SF Mono',monospace;font-size:14px;color:#E2E2E8;margin-bottom:16px">
+        github.com/Steve-Hu-xy/skills
+      </div>
+      <div style="font-family:'SF Mono',monospace;font-size:13px;color:rgba(255,255,255,.45);line-height:1.8">
+        skills/<br>
+        &#9500;&#9472;&#9472; README.md<br>
+        &#9500;&#9472;&#9472; stemhub-brand-chrome/ &emsp;&emsp;<span style="color:rgba(255,255,255,.25)"># 金 · 铬金暗影</span><br>
+        &#9500;&#9472;&#9472; stemhub-brand-wood/ &emsp;&emsp;<span style="color:rgba(255,255,255,.25)"># 木 · 翠木暗境 &#x2714; NEW</span><br>
+        &#9500;&#9472;&#9472; stemhub-brand-water/ &emsp;&emsp;<span style="color:rgba(255,255,255,.25)"># 水 · 极光暗境</span><br>
+        &#9500;&#9472;&#9472; stemhub-brand-fire/ &emsp;&emsp;&emsp;<span style="color:rgba(255,255,255,.25)"># 火 · 紫电星云</span><br>
+        &#9492;&#9472;&#9472; stemhub-brand-earth/ &emsp;&emsp;<span style="color:rgba(255,255,255,.25)"># 土 · 琥珀暗界 &#x2714; NEW</span>
+      </div>
+      <div style="margin-top:16px;padding:12px;border-radius:8px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.15);font-size:13px;color:#34D399">
+        $ git clone https://github.com/Steve-Hu-xy/skills.git
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ Slide 8: IMA + End ════ -->
+<div class="slide" id="s8">
+  <div class="slide-inner" style="text-align:center">
+    <div class="tagline" style="justify-content:center">知识管理</div>
+    <h2 style="text-align:center">IMA 知识库 · 品牌系统&amp;设计</h2>
+    <div class="subtitle-lg" style="max-width:500px;margin:0 auto 48px">所有设计系统 Token、PPT 母版、展示页已同步至 IMA 知识库，手机端/桌面端随时查阅。</div>
+    <div style="display:flex;gap:24px;justify-content:center;flex-wrap:wrap">
+      <div style="padding:24px 32px;border-radius:16px;background:#0D0D15;border:1px solid rgba(255,255,255,.06);min-width:200px">
+        <div style="font-size:32px;margin-bottom:8px">🔶</div>
+        <div style="font-size:14px;font-weight:700;color:#E2E2E8">铬金暗影</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.35)">SKILL.md + 母版</div>
+      </div>
+      <div style="padding:24px 32px;border-radius:16px;background:#0D0D15;border:1px solid rgba(255,255,255,.06);min-width:200px">
+        <div style="font-size:32px;margin-bottom:8px">🌿</div>
+        <div style="font-size:14px;font-weight:700;color:#10B981">翠木暗境</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.35)">SKILL.md + 母版</div>
+      </div>
+      <div style="padding:24px 32px;border-radius:16px;background:#0D0D15;border:1px solid rgba(255,255,255,.06);min-width:200px">
+        <div style="font-size:32px;margin-bottom:8px">💧</div>
+        <div style="font-size:14px;font-weight:700;color:#06B6D4">极光暗境</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.35)">SKILL.md + 母版</div>
+      </div>
+      <div style="padding:24px 32px;border-radius:16px;background:#0D0D15;border:1px solid rgba(255,255,255,.06);min-width:200px">
+        <div style="font-size:32px;margin-bottom:8px">🔥</div>
+        <div style="font-size:14px;font-weight:700;color:#7C3AED">紫电星云</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.35)">SKILL.md + 母版</div>
+      </div>
+      <div style="padding:24px 32px;border-radius:16px;background:#0D0D15;border:1px solid rgba(255,255,255,.06);min-width:200px">
+        <div style="font-size:32px;margin-bottom:8px">🪨</div>
+        <div style="font-size:14px;font-weight:700;color:#F59E0B">琥珀暗界</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.35)">SKILL.md + 母版</div>
+      </div>
+    </div>
+    <div class="footer" style="border:none;padding:40px 0 0">
+      <div class="big">StemHub</div>
+      <div style="font-size:14px">思铺教育 · 品牌设计系统 &copy; 2026</div>
+      <div style="margin-top:24px;font-size:13px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.8">
+        <strong style="color:rgba(255,255,255,.6)">在 WorkBuddy 中调用技能：</strong><br>
+        在对话中输入 "用思铺品牌系统金设计一套PPT"<br>
+        或 "我想要木风格的课程海报"<br>
+        技能自动加载对应的色调、字体、组件规范
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const navLinks = document.querySelectorAll('.nav a');
+const pageInd = document.getElementById('pageInd');
+
+function updateNav() {
+  let current = 0;
+  slides.forEach((s, i) => {
+    const rect = s.getBoundingClientRect();
+    if (rect.top <= 200) current = i;
+  });
+  navLinks.forEach((a, i) => {
+    a.classList.toggle('active', i === current);
+  });
+  pageInd.textContent = (current + 1) + ' / ' + slides.length;
+}
+
+function goToSlide(idx) {
+  if (idx < 0 || idx >= slides.length) return;
+  slides[idx].scrollIntoView({behavior:'smooth'});
+}
+
+function nextSlide() {
+  let current = 0;
+  slides.forEach((s, i) => {
+    if (s.getBoundingClientRect().top <= 200) current = i;
+  });
+  if (current < slides.length - 1) goToSlide(current + 1);
+}
+
+function prevSlide() {
+  let current = 0;
+  slides.forEach((s, i) => {
+    if (s.getBoundingClientRect().top <= 200) current = i;
+  });
+  if (current > 0) goToSlide(current - 1);
+}
+
+window.addEventListener('scroll', updateNav);
+window.addEventListener('load', updateNav);
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextSlide();
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevSlide();
+});
+</script>
+</body>
+</html>

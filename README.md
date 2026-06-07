@@ -1,32 +1,42 @@
-# 思铺教育 WorkBuddy 技能集
+# 思铺教育 WorkBuddy 技能集 · 五行品牌设计系统
 
-StemHub 品牌设计系统技能，三套完整的设计语言，可直接在 WorkBuddy 中加载使用。
+StemHub 五行品牌设计系统技能，**五套完整的设计语言**，覆盖品牌宣传、产品课程、学术报告、讲座分享、企业内训全场景。
 
 ## 技能列表
 
-| 技能 | 显示名 | 主色调 | 风格 | 适用场景 |
-|------|--------|--------|------|----------|
-| `stemhub-brand-purple` | 思铺品牌系统紫 | #7C3AED | 紫电星云 · 科技冲击 | 产品发布会、科技峰会 |
-| `stemhub-brand-cyan` | 思铺品牌系统暗 | #06B6D4 | 极光暗境 · 冷静精准 | 学术报告、B端提案 |
-| `stemhub-brand-chrome` | 思铺品牌系统金 | #E2E2E8 | 铬金暗影 · 极简奢华 | 品牌宣讲、投资路演 |
+| 元素 | 技能 | 显示名 | 主色调 | 风格 | 适用场景 |
+|------|------|--------|--------|------|----------|
+| 🔥 火 | `stemhub-brand-purple` | 思铺品牌系统紫 | #7C3AED | 紫电星云 · 科技冲击 | 产品发布、科技峰会、竞赛方案 |
+| 💧 水 | `stemhub-brand-cyan` | 思铺品牌系统暗 | #06B6D4 | 极光暗境 · 冷静精准 | 学术报告、B端提案、实验室方案 |
+| 🔶 金 | `stemhub-brand-chrome` | 思铺品牌系统金 | #E2E2E8 | 铬金暗影 · 极简奢华 | 品牌宣讲、投资路演、招商手册 |
+| 🌿 木 | `stemhub-brand-wood` | 思铺品牌系统木 | #10B981 | 翠木暗境 · 新生勃发 | 课程展示、公开讲座、家长会 |
+| 🪨 土 | `stemhub-brand-earth` | 思铺品牌系统土 | #F59E0B | 琥珀暗界 · 沉稳厚重 | 企业内训、年度总结、品牌传承 |
 
 ## 目录结构
 
 ```
-├── stemhub-brand-purple/
-│   ├── SKILL.md
-│   ├── references/design-system.md       # 完整 CSS Token 体系
-│   └── assets/stemhub-ppt-master-purple.html   # 7 页 PPT 母版
-├── stemhub-brand-cyan/
-│   ├── SKILL.md
-│   ├── references/design-system.md
-│   └── assets/stemhub-ppt-master-cyan.html
-├── stemhub-brand-chrome/
-│   ├── SKILL.md
-│   ├── references/design-system.md
-│   └── assets/stemhub-ppt-master-chrome.html
-└── README.md
+├── README.md
+├── stemhub-brand-intro.html              # 品牌系统介绍演示文稿 (8页)
+├── stemhub-5design-system.html           # 五套设计系统完整展示页
+│
+├── stemhub-brand-purple/                 # 火 · 紫电星云
+├── stemhub-brand-cyan/                   # 水 · 极光暗境
+├── stemhub-brand-chrome/                 # 金 · 铬金暗影
+├── stemhub-brand-wood/                   # 木 · 翠木暗境 (NEW)
+├── stemhub-brand-earth/                  # 土 · 琥珀暗界 (NEW)
+│
+└── 每套包含:
+    ├── SKILL.md                          # 技能定义 + 完整 Token
+    ├── references/design-system.md       # CSS变量 + 组件规范
+    └── assets/                           # PPT母版 (待生成)
 ```
+
+## 设计原则
+
+- **统一基底**：全系 `#050508` 黑色背景 + Inter 字体
+- **单色换肤**：仅切换主色 + 点缀色，保留布局/间距/组件结构
+- **暗色科技**：霓虹光效 + 半透明毛玻璃卡片
+- **克制美学**：大面积留白，≤3 色值/套
 
 ## 安装
 
@@ -37,6 +47,9 @@ cp -r stemhub-brand-* ~/.workbuddy/skills/
 ## 使用
 
 在 WorkBuddy 对话中提及对应触发词即可自动加载：
-- "用**思铺品牌系统紫**设计课程发布会海报"
-- "使用**极光暗境**风格生成学术报告 PPT"
-- "基于**铬金暗影**制作品牌宣讲母版"
+
+- "用**思铺品牌系统紫**设计课程发布会海报" — 火·紫电星云
+- "使用**极光暗境**风格生成学术报告 PPT" — 水·极光暗境
+- "基于**铬金暗影**制作品牌宣讲母版" — 金·铬金暗影
+- "用**翠木暗境**设计家长会分享页" — 木·翠木暗境 (NEW)
+- "我想要**琥珀暗界**风格的企业内训方案" — 土·琥珀暗界 (NEW)
